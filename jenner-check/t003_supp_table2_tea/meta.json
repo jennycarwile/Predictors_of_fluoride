@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_supp_table2_tea",
+  "source_file": "Supp Table 2_ Tea drinkers vs non tea drinkers 101520.sas",
+  "source_blob_sha": "d605b5191359f24e535767b94acea147467580ef",
+  "source_commit": "de0bed129452e4fd89ff1ecc1c4b144ae846ea9b",
+  "notes": "Original survey procedures unchanged; only the %include of a network-path formats file was removed and a small 60-row stand-in for nh.merged_examined was added in autoexec.sas."
+}

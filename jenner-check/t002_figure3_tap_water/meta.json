@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_figure3_tap_water",
+  "source_file": "Figure 3_ Dose response for fluoride concentration of tap water 101520.sas",
+  "source_blob_sha": "9841868001bf73373f000d2af1519bbe955acae2",
+  "source_commit": "de0bed129452e4fd89ff1ecc1c4b144ae846ea9b",
+  "notes": "Original survey procedures unchanged; only the %include of a network-path formats file was removed and a small 60-row stand-in for nh.merged_examined was added in autoexec.sas."
+}

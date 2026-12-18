@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_table1_frequencies",
+  "source_file": "Table 1. Frequencies.sas",
+  "source_blob_sha": "8c03a7a9d3265f14627ed01c520ee39c1a149cde",
+  "source_commit": "de0bed129452e4fd89ff1ecc1c4b144ae846ea9b",
+  "notes": "Original survey procedures unchanged; only the %include of a network-path formats file was removed and a small 60-row stand-in for nh.merged_examined was added in autoexec.sas."
+}

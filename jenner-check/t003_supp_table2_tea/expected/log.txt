@@ -1,0 +1,81 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Small deterministic stand-in for the NHANES analytic file nh.merged_examined (60 rows, same variable names). */
+4          libname nh '.';
+NOTE: Libref NH was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_d675202630bf41b98bf1ccb2f2d25af3
+5          data nh.merged_examined;
+6            do i = 1 to 60;
+7              sdmvstra = 100 + mod(i, 3);
+8              sdmvpsu  = 1 + mod(floor(i/3), 2);
+9              diet4yr  = 1000 + 37*mod(i, 11);
+10             eligible = (mod(i, 7) ne 0);
+11             eligible_tabs = (mod(i, 5) ne 0);
+12             eligible_tap  = (mod(i, 6) ne 0);
+13             age_cat = 1 + mod(i, 4);
+14             riagendr = 1 + mod(i, 2);
+15             race = 1 + mod(i, 5);
+16             ridageyr = 6 + mod(i*3, 14);
+17             income_poverty_cat = 1 + mod(i, 3);
+18             recent_dentist = mod(i, 2);
+19             current_fluoride_supp = mod(i, 3) = 0;
+20             brush_amt_cat = 1 + mod(i, 4);
+21             amt_paste = 1 + mod(i, 4);
+22             dr1tws = 1 + mod(i, 4);
+23             water_source = 1 + mod(i, 4);
+24             fl_exposure = 1 + mod(i, 3);
+25             fl_consumption = 1 + mod(i, 4);
+26             grapes_new = mod(i, 2);
+27             grape_foods = mod(i, 3);
+28             chicken_nuggets_new = mod(i, 3) = 1;
+29             shellfish_new = mod(i, 4) = 1;
+30             greenblack_tea = mod(i, 3) = 0;
+31             any_other_tea = mod(i, 5) = 0;
+32             coffee_new = mod(i, 2);
+33             fruit_juice_new = mod(i, 4) < 2;
+34             epa_optimal = 1 + mod(i, 4);
+35             epa_optimal_trend = epa_optimal;
+36             ln_plasma_fluoride = log(0.5 + 0.1*mod(i, 9) + 0.05*epa_optimal + 0.02*greenblack_tea);
+37             output;
+38           end;
+39           drop i;
+40         run;
+
+NOTE: The data set NH.MERGED_EXAMINED has 60 observations and 30 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+41
+42         title 'Tea drinkers vs non-tea drinker, categorical';
+43         proc surveyfreq data=nh.merged_examined ;
+44         stratum sdmvstra;
+45         cluster sdmvpsu;
+46         weight diet4yr;
+47         tables
+48         eligible*greenblack_tea*age_cat
+49         eligible*greenblack_tea*riagendr
+50         eligible*greenblack_tea*race
+51         eligible*greenblack_tea*income_poverty_cat
+52         eligible*greenblack_tea*dr1tws
+53         eligible*greenblack_tea*fl_consumption
+54         eligible*greenblack_tea*any_other_tea
+55         eligible*greenblack_tea*fruit_juice_new
+56         eligible*greenblack_tea*grapes_new
+57         eligible*greenblack_tea*shellfish_new
+58         eligible*greenblack_tea*coffee_new
+59         eligible*greenblack_tea*chicken_nuggets_new
+60         eligible*greenblack_tea*recent_dentist
+61         eligible*greenblack_tea*amt_paste
+62         eligible*greenblack_tea*brush_amt_cat
+63         eligible_tabs*greenblack_tea*current_fluoride_supp
+64         /cl row;
+65         run;
+NOTE: PROCEDURE SURVEYFREQ used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+

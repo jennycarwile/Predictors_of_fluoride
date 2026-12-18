@@ -1,0 +1,97 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Small deterministic stand-in for the NHANES analytic file nh.merged_examined (60 rows, same variable names). */
+4          libname nh '.';
+NOTE: Libref NH was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_2907f1b4cf9943e9b5ded2eb8c33feb0
+5          data nh.merged_examined;
+6            do i = 1 to 60;
+7              sdmvstra = 100 + mod(i, 3);
+8              sdmvpsu  = 1 + mod(floor(i/3), 2);
+9              diet4yr  = 1000 + 37*mod(i, 11);
+10             eligible = (mod(i, 7) ne 0);
+11             eligible_tabs = (mod(i, 5) ne 0);
+12             eligible_tap  = (mod(i, 6) ne 0);
+13             age_cat = 1 + mod(i, 4);
+14             riagendr = 1 + mod(i, 2);
+15             race = 1 + mod(i, 5);
+16             ridageyr = 6 + mod(i*3, 14);
+17             income_poverty_cat = 1 + mod(i, 3);
+18             recent_dentist = mod(i, 2);
+19             current_fluoride_supp = mod(i, 3) = 0;
+20             brush_amt_cat = 1 + mod(i, 4);
+21             amt_paste = 1 + mod(i, 4);
+22             dr1tws = 1 + mod(i, 4);
+23             water_source = 1 + mod(i, 4);
+24             fl_exposure = 1 + mod(i, 3);
+25             fl_consumption = 1 + mod(i, 4);
+26             grapes_new = mod(i, 2);
+27             grape_foods = mod(i, 3);
+28             chicken_nuggets_new = mod(i, 3) = 1;
+29             shellfish_new = mod(i, 4) = 1;
+30             greenblack_tea = mod(i, 3) = 0;
+31             any_other_tea = mod(i, 5) = 0;
+32             coffee_new = mod(i, 2);
+33             fruit_juice_new = mod(i, 4) < 2;
+34             epa_optimal = 1 + mod(i, 4);
+35             epa_optimal_trend = epa_optimal;
+36             ln_plasma_fluoride = log(0.5 + 0.1*mod(i, 9) + 0.05*epa_optimal + 0.02*greenblack_tea);
+37             output;
+38           end;
+39           drop i;
+40         run;
+
+NOTE: The data set NH.MERGED_EXAMINED has 60 observations and 30 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+41
+42         title 'FIGURE 3: fluoride concentration of tap water and plasma fluoride';
+43         proc surveyreg data=nh.merged_examined nomcar;
+44         strata sdmvstra;
+45         cluster sdmvpsu;
+46         weight diet4yr;
+47         domain eligible_tap;
+48         class epa_optimal  riagendr race;
+49         model ln_plasma_fluoride= epa_optimal greenblack_tea riagendr ridageyr race
+50         /clparm solution vadjust=none;
+51         run;
+NOTE: PROCEDURE SURVEYREG used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+      
+
+52
+53         title 'FIGURE 3: TEST FOR TREND volume fluoridated water and plasma fluoride';
+54         proc surveyreg data=nh.merged_examined nomcar;
+55         strata sdmvstra;
+56         cluster sdmvpsu;
+57         weight diet4yr;
+58         domain eligible_tap;
+59         class  riagendr race   ;
+60         model ln_plasma_fluoride= epa_optimal_trend greenblack_tea riagendr ridageyr race
+61         /clparm solution vadjust=none;
+62         run;
+NOTE: PROCEDURE SURVEYREG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+63
+64         title 'Footnote: n in each fluoride category';
+65         proc surveyfreq data=nh.merged_examined ;
+66         stratum sdmvstra;
+67         cluster sdmvpsu;
+68         weight diet4yr;
+69         tables eligible_tap*epa_optimal
+70         /cl row;
+71         run;
+NOTE: PROCEDURE SURVEYFREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
