@@ -1,0 +1,40 @@
+options obs=100; /* cap input rows for the captured run */
+
+/* Small deterministic stand-in for the NHANES analytic file nh.merged_examined (60 rows, same variable names). */
+libname nh '.';
+data nh.merged_examined;
+  do i = 1 to 60;
+    sdmvstra = 100 + mod(i, 3);
+    sdmvpsu  = 1 + mod(floor(i/3), 2);
+    diet4yr  = 1000 + 37*mod(i, 11);
+    eligible = (mod(i, 7) ne 0);
+    eligible_tabs = (mod(i, 5) ne 0);
+    eligible_tap  = (mod(i, 6) ne 0);
+    age_cat = 1 + mod(i, 4);
+    riagendr = 1 + mod(i, 2);
+    race = 1 + mod(i, 5);
+    ridageyr = 6 + mod(i*3, 14);
+    income_poverty_cat = 1 + mod(i, 3);
+    recent_dentist = mod(i, 2);
+    current_fluoride_supp = mod(i, 3) = 0;
+    brush_amt_cat = 1 + mod(i, 4);
+    amt_paste = 1 + mod(i, 4);
+    dr1tws = 1 + mod(i, 4);
+    water_source = 1 + mod(i, 4);
+    fl_exposure = 1 + mod(i, 3);
+    fl_consumption = 1 + mod(i, 4);
+    grapes_new = mod(i, 2);
+    grape_foods = mod(i, 3);
+    chicken_nuggets_new = mod(i, 3) = 1;
+    shellfish_new = mod(i, 4) = 1;
+    greenblack_tea = mod(i, 3) = 0;
+    any_other_tea = mod(i, 5) = 0;
+    coffee_new = mod(i, 2);
+    fruit_juice_new = mod(i, 4) < 2;
+    epa_optimal = 1 + mod(i, 4);
+    epa_optimal_trend = epa_optimal;
+    ln_plasma_fluoride = log(0.5 + 0.1*mod(i, 9) + 0.05*epa_optimal + 0.02*greenblack_tea);
+    output;
+  end;
+  drop i;
+run;

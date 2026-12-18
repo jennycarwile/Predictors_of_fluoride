@@ -1,0 +1,325 @@
+                           FIGURE 3: fluoride concentration of tap water and plasma fluoride                           1
+                                                                                   06:30 Friday, December 18, 2026
+
+
+                                                The SURVEYREG Procedure
+
+                             Regression Analysis for Dependent Variable ln_plasma_fluoride
+
+                                                     Data Summary                  
+
+                                    Number of Observations                       60
+                                    Sum of Weights                          70730.0
+                                    Weighted Mean of ln_plasma_fluoride  -0.0050328
+                                    Weighted Sum of ln_plasma_fluoride   -355.96733
+
+                                                     Design Summary       
+
+                                              Number of Strata           3
+                                              Number of Clusters         6
+
+                                                     Fit Statistics     
+
+                                                R-Square         0.09681
+                                                Root MSE          0.2678
+                                                Denominator DF         3
+
+                                                Class Level Information      
+
+                                          CLASS Variable    Levels  Values   
+                                          --------------  --------  ---------
+                                          epa_optimal            4  1 2 3 4  
+                                          riagendr               2  1 2      
+                                          race                   5  1 2 3 4 5
+
+                                                 Tests of Model Effects           
+
+                                      Effect            Num DF   F Value    Pr > F
+                                      --------------  --------  --------  --------
+                                      Model                  9      1.75    0.3526
+                                      Intercept              2      2.27    0.2513
+                                      epa_optimal            2      1.99    0.2822
+                                      greenblack_tea         1     39.00    0.0083
+                                      riagendr               0                    
+                                      ridageyr               1      2.05    0.2473
+                                      race                   4      0.36    0.8229
+
+                             Note: The denominator degrees of freedom for the F tests is 3.
+
+                                           Estimated Regression Coefficients                         
+
+                                                 Standard                                            
+                   Parameter         Estimate       Error   t Value  Pr > |t|    Lower CL    Upper CL
+                   --------------  ----------  ----------  --------  --------  ----------  ----------
+                   Intercept        0.1463633  0.03857693      3.79    0.0321   0.0235943   0.2691323
+                   epa_optimal 1   -0.1226911  0.02680737     -4.58    0.0196  -0.2080041  -0.0373781
+                   epa_optimal 2   -0.1289963  0.06472490     -1.99    0.1403  -0.3349798   0.0769872
+                   epa_optimal 3   -0.1071073  0.04059264     -2.64    0.0777  -0.2362912   0.0220766
+                   epa_optimal 4    0.0000000  0.00000000         .         .                        
+                   greenblack_tea  -0.1059318  0.01696322     -6.24    0.0083  -0.1599164  -0.0519473
+                   riagendr 1       0.0000000  0.00000000         .         .                        
+                   riagendr 2       0.0000000  0.00000000         .         .                        
+                   ridageyr        -0.0055129  0.00384675     -1.43    0.2473  -0.0177550   0.0067292
+                   race 1           0.0426446  0.12279400      0.35    0.7513  -0.3481407   0.4334299
+                   race 2           0.0376963  0.07066392      0.53    0.6307  -0.1871879   0.2625804
+                   race 3           0.0650631  0.07446596      0.87    0.4466  -0.1719208   0.3020470
+                   race 4           0.0717461  0.14779185      0.49    0.6606  -0.3985935   0.5420858
+                   race 5           0.0000000  0.00000000         .         .                        
+
+   Note: The degrees of freedom for the t tests is 3.
+         Matrix X'WX is singular and a generalized inverse was used to solve the normal equations.  Estimates are not
+         unique.
+
+
+                                                     eligible_tap=0
+                               Domain Regression Analysis for Variable ln_plasma_fluoride
+
+                                                     Domain Summary                
+
+                                     Number of Observations                      60
+                                     Number of Observations in Domain            10
+                                     Number of Observations Not in Domain        50
+                                     Sum of Weights in Domain               12035.0
+                                     Weighted Mean of ln_plasma_fluoride   -0.08773
+                                     Weighted Sum of ln_plasma_fluoride     -1055.8
+
+                                           Estimated Regression Coefficients                         
+
+                                                 Standard                                            
+                   Parameter         Estimate       Error   t Value  Pr > |t|    Lower CL    Upper CL
+                   --------------  ----------  ----------  --------  --------  ----------  ----------
+                   Intercept        0.4155017  0.00000000  3.602E14    <.0001   0.4155017   0.4155017
+                   epa_optimal 1    0.0334115  0.00000000  1.066E15    <.0001   0.0334115   0.0334115
+                   epa_optimal 2    0.0000000  0.00000000         .         .                        
+                   epa_optimal 3    0.0000000  0.00000000         .         .                        
+                   epa_optimal 4    0.0000000  0.00000000         .         .                        
+                   greenblack_tea   0.0000000  0.00000000         .         .                        
+                   riagendr 1       0.0000000  0.00000000         .         .                        
+                   riagendr 2       0.0000000  0.00000000         .         .                        
+                   ridageyr        -0.0515412  0.00000000  -8.63E14    <.0001  -0.0515412  -0.0515412
+                   race 1           0.3938189  0.00000000  2.990E15    <.0001   0.3938189   0.3938189
+                   race 2           0.0887736  0.00000000  2.928E14    <.0001   0.0887736   0.0887736
+                   race 3           0.1330421  0.00000000  3.886E14    <.0001   0.1330421   0.1330421
+                   race 4           0.0237543  0.00000000  9.710E13    <.0001   0.0237543   0.0237543
+                   race 5           0.0000000  0.00000000         .         .                        
+
+   Note: The degrees of freedom for the t tests is 3.
+         Matrix X'WX is singular and a generalized inverse was used to solve the normal equations.  Estimates are not
+         unique.
+
+
+                                                     eligible_tap=1
+                               Domain Regression Analysis for Variable ln_plasma_fluoride
+
+                                                    Domain Summary                 
+
+                                    Number of Observations                       60
+                                    Number of Observations in Domain             50
+                                    Number of Observations Not in Domain         10
+                                    Sum of Weights in Domain                58695.0
+                                    Weighted Mean of ln_plasma_fluoride     0.01192
+                                    Weighted Sum of ln_plasma_fluoride    699.80541
+
+                                           Estimated Regression Coefficients                        
+
+                                                 Standard                                           
+                   Parameter         Estimate       Error   t Value  Pr > |t|    Lower CL   Upper CL
+                   --------------  ----------  ----------  --------  --------  ----------  ---------
+                   Intercept        0.0584128  0.09767729      0.60    0.5920  -0.2524399  0.3692656
+                   epa_optimal 1   -0.1263520  0.04285799     -2.95    0.0601  -0.2627453  0.0100413
+                   epa_optimal 2   -0.1274616  0.06585954     -1.94    0.1484  -0.3370561  0.0821328
+                   epa_optimal 3   -0.1144849  0.07326580     -1.56    0.2161  -0.3476494  0.1186796
+                   epa_optimal 4    0.0000000  0.00000000         .         .                       
+                   greenblack_tea  -0.1321879  0.04721517     -2.80    0.0679  -0.2824476  0.0180719
+                   riagendr 1       0.0000000  0.00000000         .         .                       
+                   riagendr 2       0.0000000  0.00000000         .         .                       
+                   ridageyr         0.0027183  0.00832742      0.33    0.7656  -0.0237833  0.0292198
+                   race 1           0.0036780  0.14681941      0.03    0.9816  -0.4635669  0.4709229
+                   race 2           0.0279853  0.09292248      0.30    0.7830  -0.2677355  0.3237061
+                   race 3           0.0218399  0.09011270      0.24    0.8241  -0.2649390  0.3086187
+                   race 4           0.1084387  0.15299171      0.71    0.5296  -0.3784492  0.5953266
+                   race 5           0.0000000  0.00000000         .         .                       
+
+   Note: The degrees of freedom for the t tests is 3.
+         Matrix X'WX is singular and a generalized inverse was used to solve the normal equations.  Estimates are not
+         unique.
+
+
+
+                         FIGURE 3: TEST FOR TREND volume fluoridated water and plasma fluoride                         2
+                                                                                   06:30 Friday, December 18, 2026
+
+
+                                                The SURVEYREG Procedure
+
+                             Regression Analysis for Dependent Variable ln_plasma_fluoride
+
+                                                     Data Summary                  
+
+                                    Number of Observations                       60
+                                    Sum of Weights                          70730.0
+                                    Weighted Mean of ln_plasma_fluoride  -0.0050328
+                                    Weighted Sum of ln_plasma_fluoride   -355.96733
+
+                                                     Design Summary       
+
+                                              Number of Strata           3
+                                              Number of Clusters         6
+
+                                                     Fit Statistics     
+
+                                                R-Square         0.08470
+                                                Root MSE          0.2670
+                                                Denominator DF         3
+
+                                                Class Level Information      
+
+                                          CLASS Variable    Levels  Values   
+                                          --------------  --------  ---------
+                                          riagendr               2  1 2      
+                                          race                   5  1 2 3 4 5
+
+                                                Tests of Model Effects             
+
+                                    Effect               Num DF   F Value    Pr > F
+                                    -----------------  --------  --------  --------
+                                    Model                     8      1.85    0.3321
+                                    Intercept                 1      0.00    0.9490
+                                    epa_optimal_trend         1      2.13    0.2408
+                                    greenblack_tea            1     42.15    0.0074
+                                    riagendr                  1      0.05    0.8372
+                                    ridageyr                  1      1.62    0.2928
+                                    race                      4      0.36    0.8255
+
+                             Note: The denominator degrees of freedom for the F tests is 3.
+
+                                           Estimated Regression Coefficients                          
+
+                                                  Standard                                            
+                 Parameter            Estimate       Error   t Value  Pr > |t|    Lower CL    Upper CL
+                 -----------------  ----------  ----------  --------  --------  ----------  ----------
+                 Intercept          -0.0310125  0.12103716     -0.26    0.8143  -0.4162067   0.3541818
+                 epa_optimal_trend   0.0360860  0.02474372      1.46    0.2408  -0.0426596   0.1148315
+                 greenblack_tea     -0.1075059  0.01655982     -6.49    0.0074  -0.1602066  -0.0548052
+                 riagendr 1         -0.0140555  0.06275535     -0.22    0.8372  -0.2137710   0.1856600
+                 riagendr 2          0.0000000  0.00000000         .         .                        
+                 ridageyr           -0.0051578  0.00405269     -1.27    0.2928  -0.0180552   0.0077397
+                 race 1              0.0428100  0.12247047      0.35    0.7498  -0.3469457   0.4325657
+                 race 2              0.0375055  0.07044947      0.53    0.6314  -0.1866962   0.2617072
+                 race 3              0.0663416  0.07321467      0.91    0.4317  -0.1666601   0.2993434
+                 race 4              0.0728219  0.14775489      0.49    0.6559  -0.3974001   0.5430439
+                 race 5              0.0000000  0.00000000         .         .                        
+
+   Note: The degrees of freedom for the t tests is 3.
+         Matrix X'WX is singular and a generalized inverse was used to solve the normal equations.  Estimates are not
+         unique.
+
+
+                                                     eligible_tap=0
+                               Domain Regression Analysis for Variable ln_plasma_fluoride
+
+                                                     Domain Summary                
+
+                                     Number of Observations                      60
+                                     Number of Observations in Domain            10
+                                     Number of Observations Not in Domain        50
+                                     Sum of Weights in Domain               12035.0
+                                     Weighted Mean of ln_plasma_fluoride   -0.08773
+                                     Weighted Sum of ln_plasma_fluoride     -1055.8
+
+                                           Estimated Regression Coefficients                          
+
+                                                  Standard                                            
+                 Parameter            Estimate       Error   t Value  Pr > |t|    Lower CL    Upper CL
+                 -----------------  ----------  ----------  --------  --------  ----------  ----------
+                 Intercept           0.4656189  0.00000000  2.988E14    <.0001   0.4656189   0.4656189
+                 epa_optimal_trend  -0.0167057  0.00000000  -1.81E14    <.0001  -0.0167057  -0.0167057
+                 greenblack_tea      0.0000000  0.00000000         .         .                        
+                 riagendr 1          0.0000000  0.00000000         .         .                        
+                 riagendr 2          0.0000000  0.00000000         .         .                        
+                 ridageyr           -0.0515412  0.00000000  -8.95E14    <.0001  -0.0515412  -0.0515412
+                 race 1              0.3938189  0.00000000  2.802E16    <.0001   0.3938189   0.3938189
+                 race 2              0.0887736  0.00000000  7.609E14    <.0001   0.0887736   0.0887736
+                 race 3              0.1330421  0.00000000  2.938E14    <.0001   0.1330421   0.1330421
+                 race 4              0.0237543  0.00000000  2.063E14    <.0001   0.0237543   0.0237543
+                 race 5              0.0000000  0.00000000         .         .                        
+
+   Note: The degrees of freedom for the t tests is 3.
+         Matrix X'WX is singular and a generalized inverse was used to solve the normal equations.  Estimates are not
+         unique.
+
+
+                                                     eligible_tap=1
+                               Domain Regression Analysis for Variable ln_plasma_fluoride
+
+                                                    Domain Summary                 
+
+                                    Number of Observations                       60
+                                    Number of Observations in Domain             50
+                                    Number of Observations Not in Domain         10
+                                    Sum of Weights in Domain                58695.0
+                                    Weighted Mean of ln_plasma_fluoride     0.01192
+                                    Weighted Sum of ln_plasma_fluoride    699.80541
+
+                                           Estimated Regression Coefficients                          
+
+                                                   Standard                                           
+                  Parameter            Estimate       Error   t Value  Pr > |t|    Lower CL   Upper CL
+                  -----------------  ----------  ----------  --------  --------  ----------  ---------
+                  Intercept          -0.1301438  0.11480726     -1.13    0.3394  -0.4955117  0.2352242
+                  epa_optimal_trend   0.0406344  0.02686094      1.51    0.2275  -0.0448491  0.1261179
+                  greenblack_tea     -0.1318722  0.04606976     -2.86    0.0644  -0.2784868  0.0147423
+                  riagendr 1         -0.0145272  0.09217863     -0.16    0.8848  -0.3078808  0.2788263
+                  riagendr 2          0.0000000  0.00000000         .         .                       
+                  ridageyr            0.0028906  0.00820539      0.35    0.7479  -0.0232226  0.0290038
+                  race 1              0.0036116  0.14651491      0.02    0.9819  -0.4626643  0.4698874
+                  race 2              0.0276934  0.09273076      0.30    0.7847  -0.2674173  0.3228041
+                  race 3              0.0237345  0.08934201      0.27    0.8077  -0.2605917  0.3080606
+                  race 4              0.1095056  0.15249457      0.72    0.5246  -0.3758001  0.5948114
+                  race 5              0.0000000  0.00000000         .         .                       
+
+   Note: The degrees of freedom for the t tests is 3.
+         Matrix X'WX is singular and a generalized inverse was used to solve the normal equations.  Estimates are not
+         unique.
+
+
+
+                                         Footnote: n in each fluoride category     06:30 Friday, December 18, 2026     3
+
+
+                                                The SURVEYFREQ Procedure
+
+  Data Summary
+
+  Number of Strata            3
+  Number of Clusters          6
+  Number of Observations     60
+  Sum of Weights          70730
+
+  Table of eligible_tap by epa_optimal
+
+                                                                                                                          95% Confidence
+                                                                                  95% Confidence                          Limits for Row
+                                                                                Limits for Percent                           Percent
+                                                   Std Err             Std Err                                 Std Err
+                                       Weighted     of Wgt                  of                           Row    of Row
+eligible_tap  epa_optimal  Frequency  Frequency       Freq   Percent   Percent                       Percent   Percent
+------------------------------------------------------------------------------------------------------------------------------------------
+0             1                    5       5555       5555    7.8538    7.8210  -17.0360   32.7436   46.1570    0.0000   46.1570   46.1570
+              2                    0    0.00000    0.00000    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000
+              3                    5       6480       6480    9.1616    9.1233  -19.8728   38.1960   53.8430    0.0000   53.8430   53.8430
+              4                    0    0.00000    0.00000    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000
+              Total               10      12035      12035   17.0154   16.9442  -36.9087   70.9396  100.0000
+1             1                   10      12146       8589   17.1723   12.1434  -21.4734   55.8181   20.6934   15.2072  -27.7026   69.0894
+              2                   15      17664      10212   24.9738   14.5009  -21.1744   71.1221   30.0946   14.8273  -17.0927   77.2818
+              3                   10      11332       8014   16.0215   11.3297  -20.0345   52.0775   19.3066   14.1879  -25.8458   64.4590
+              4                   15      17553      10154   24.8169   14.4137  -21.0538   70.6876   29.9054   14.6334  -16.6645   76.4754
+              Total               50      58695      11740   82.9846   16.9442   29.0604  136.9087  100.0000
+Total         1                   15      17701      10229   25.0262   14.4052  -20.8176   70.8699
+              2                   15      17664      10212   24.9738   14.5009  -21.1744   71.1221
+              3                   15      17812      10306   25.1831   14.5041  -20.9753   71.3415
+              4                   15      17553      10154   24.8169   14.4137  -21.0538   70.6876
+              Total               60      70730  335.04925  100.0000
+------------------------------------------------------------------------------------------------------------------------------------------
+
+
